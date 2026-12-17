@@ -9,7 +9,7 @@ body{font-family:'Noto Naskh Arabic',serif;color:var(--navy);min-height:100vh;mi
 .badge{width:100%;height:100%;display:block;will-change:transform}
 .cast{grid-area:1/1;align-self:end;width:calc(var(--bs) * .78);height:12px;margin-bottom:-5px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.26),transparent);will-change:transform}
 .ground{grid-area:1/1;align-self:end;width:100%;height:1px;margin-bottom:-1px;background:linear-gradient(90deg,transparent,rgba(27,42,75,.22) 18%,rgba(27,42,75,.22) 82%,transparent)}
-.motion{grid-area:1/1;align-self:end;justify-self:start;z-index:2;font:inherit;font-size:12px;font-weight:700;line-height:1;padding:7px 12px;border-radius:999px;background:var(--navy);color:#fff;border:1px solid var(--orange);box-shadow:var(--sh);cursor:pointer}
+.motion{grid-area:1/1;align-self:start;justify-self:start;z-index:2;font:inherit;font-size:12px;font-weight:700;line-height:1;padding:7px 12px;border-radius:999px;background:var(--navy);color:#fff;border:1px solid var(--orange);box-shadow:var(--sh);cursor:pointer}
 .motion[hidden]{display:none}
 .hint{display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(14.5px,4.2vw,17px);font-weight:700;line-height:1;white-space:nowrap}
 .fg{display:block;width:.85em;height:1.05em;flex:none;color:var(--orange)}
