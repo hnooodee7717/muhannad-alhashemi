@@ -268,20 +268,25 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;o
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media (prefers-reduced-motion:reduce){.status::before{animation:dotblink 1.1s steps(1,end) infinite!important}}
 
-/* ---------- هوية 17 ديسمبر: أزرار وكحلي ومقاسات ---------- */
-.grid3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))!important}
-.btn--primary,.btn--secondary,.cbtn--main,.header .btn--sm{background:#1B2A4B!important;color:#E8741F!important;text-shadow:0 1px 2px rgba(255,255,255,.35);box-shadow:inset 0 0 0 2px #1B2A4B;border-color:transparent}
+/* ---------- هوية 17 ديسمبر: قاعدة واحدة ---------- */
+*{text-shadow:none!important}
+.grid3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.btn,.cbtn{border:1px solid #E8741F;box-shadow:none;filter:none;transform:none}
+.btn--primary,.btn--secondary,.cbtn--main,.header .btn--sm{background:#1B2A4B;color:#fff}
 .btn--primary::after{display:none}
-.cbtn--main .cbtn__ic{background:rgba(232,116,31,.16)!important;color:#E8741F!important}.cbtn--main small{color:rgba(251,243,230,.75)!important;text-shadow:none}
-.btn--ghost,.cbtn:not(.cbtn--main),.menu-btn{background:transparent;color:#1B2A4B;box-shadow:inset 0 0 0 2px #1B2A4B;text-shadow:none}
-.btn:hover,.btn:active,.btn:focus-visible,.cbtn:hover,.cbtn:active,.cbtn:focus-visible{background:#1B2A4B!important;color:#fff!important;text-shadow:0 0 8px rgba(232,116,31,.75);box-shadow:inset 0 0 0 2px #E8741F,0 6px 18px rgba(27,42,75,.18)!important;filter:none}
-.cbtn:hover small,.cbtn:active small{color:rgba(251,243,230,.85)!important}.cbtn:hover .cbtn__ic{color:#E8741F!important}
-.header,.header.is-scrolled{background:#1B2A4B!important;border-bottom:3px solid #E8741F!important;backdrop-filter:none}
+.btn--ghost,.cbtn:not(.cbtn--main){background:#FBF3E6;color:#1B2A4B}
+.btn:hover,.btn:active,.cbtn:hover,.cbtn:active{box-shadow:none;transform:none;filter:none}
+.btn--primary:hover,.btn--secondary:hover,.cbtn--main:hover{background:#1B2A4B;color:#fff}
+.btn--ghost:hover,.cbtn:not(.cbtn--main):hover{background:#FBF3E6;color:#1B2A4B}
+.cbtn--main .cbtn__ic{background:rgba(232,116,31,.18);color:#E8741F}.cbtn--main small{color:rgba(251,243,230,.8)}
+.store{border:1px solid rgba(232,116,31,.5)}
+.app--featured{border:1px solid #E8741F;box-shadow:none}
+.header,.header.is-scrolled{background:#1B2A4B;border-bottom:1px solid #E8741F;backdrop-filter:none}
 .header .brand,.header .brand *{color:#FBF3E6}.nav a{color:rgba(251,243,230,.78)}.nav a:hover,.nav a.is-active{color:#FBF3E6;border-bottom-color:#E8741F}
-.menu-btn{color:#FBF3E6;box-shadow:inset 0 0 0 2px rgba(251,243,230,.4)}
-@media (max-width:760px){.nav{background:#1B2A4B!important;border-bottom:3px solid #E8741F!important}.nav a{border-bottom-color:rgba(251,243,230,.12)}}
-.footer{background:#1B2A4B;color:rgba(251,243,230,.8);border-top:3px solid #E8741F}.footer .brand,.footer .brand *{color:#FBF3E6}
-.hero h1,.stitle h2,.app__name{letter-spacing:0}
+.menu-btn{background:#1B2A4B;color:#FBF3E6;border:1px solid #E8741F}
+@media (max-width:760px){.nav{background:#1B2A4B;border-bottom:1px solid #E8741F}.nav a{border-bottom-color:rgba(251,243,230,.12)}}
+.footer{background:#1B2A4B;color:rgba(251,243,230,.8);border-top:1px solid #E8741F}.footer .brand,.footer .brand *{color:#FBF3E6}
+:focus-visible{outline:1px solid #E8741F;outline-offset:2px}
 @media (max-width:1000px) and (min-width:700px){.app{padding:var(--space-12) var(--space-4) var(--space-6)}.app__icon{width:56px;height:56px;font-size:26px;border-radius:16px}.app__name{font-size:22px}.app__top{gap:var(--space-3)}}
 </style>
 <!-- PostHog analytics -->
