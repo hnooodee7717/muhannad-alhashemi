@@ -10,16 +10,6 @@
     try{a.volume=Math.max(0,Math.min(1,vol));a.currentTime=0;var p=a.play();if(p&&p.catch){p.catch(function(){});}}catch(e){}
   }
 
-  /* موسيقى «أجمل ما رأيت» الرسمية: تشتغل مع فتح الصفحة، والمتصفح لو منعها تبدأ مع أول لمسة */
-  var music=sound('/links/music.mp3');music.loop=true;music.volume=1;
-  var musicOn=false;
-  function startMusic(){
-    if(musicOn){return;}
-    try{var p=music.play();if(p&&p.then){p.then(function(){musicOn=true;}).catch(function(){});}else{musicOn=true;}}catch(e){}
-  }
-  startMusic();
-  ['pointerdown','keydown','touchstart'].forEach(function(t){document.addEventListener(t,startMusic,{passive:true});});
-
   /* الضغطة: انضغاط مع النقرة، ثم ارتداد مثل الكرة، والرابط يفتح بعد ثانية من النقرة */
   var OPEN_AT=1000;
   function bind(el,target,url){
