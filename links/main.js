@@ -64,7 +64,7 @@
     gs+= (g-gs)*0.15;
     var a=0;
     if(!drag){a=Math.max(-1,Math.min(1,gs/45))*ACC;}
-    if(intro&&!drag){if(t>intro){intro=0;}else{a-=INTRO_K*x;}}
+    if(intro>0&&!drag){intro-=dt;a-=INTRO_K*x;}
     v+=a*dt;
     v-=v*FRICTION*dt;
     var r=roll.offsetWidth/2,max=limits(),nx=x+v*dt;
@@ -140,7 +140,7 @@
   function launch(){
     if(drag||Math.abs(v)>5){return;}
     v=300+limits()*8;
-    intro=performance.now()+3500;
+    intro=3.5;
     start();
   }
   function later(){setTimeout(launch,500);}
