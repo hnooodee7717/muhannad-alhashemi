@@ -5,12 +5,14 @@ body{font-family:'Noto Naskh Arabic',serif;color:var(--navy);min-height:100vh;mi
 .frame{width:100%;max-width:430px;border-radius:30px;overflow:hidden;background:radial-gradient(circle at 50% 0,rgba(232,116,31,.10),transparent 55%),var(--cream);border:3px solid var(--orange);box-shadow:var(--shb)}
 .top{padding:22px 14px 22px;display:grid;justify-items:center;row-gap:14px}
 .stage{position:relative;width:100%;height:var(--bs);--bs:min(168px,44vw);display:grid;justify-items:center;margin-bottom:2px}
-.roll{grid-area:1/1;width:var(--bs);height:var(--bs);display:block;position:relative;z-index:1;touch-action:pan-y;cursor:grab;filter:drop-shadow(5px 6px 10px rgba(0,0,0,.28));will-change:transform}
-.badge{width:100%;height:100%;display:block;will-change:transform}
+.roll{grid-area:1/1;width:var(--bs);height:var(--bs);display:block;position:relative;z-index:1;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;cursor:grab;filter:drop-shadow(5px 6px 10px rgba(0,0,0,.28));will-change:transform}
+.badge{width:100%;height:100%;display:block;will-change:transform;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 .cast{grid-area:1/1;align-self:end;width:calc(var(--bs) * .78);height:12px;margin-bottom:-5px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.26),transparent);will-change:transform}
 .ground{grid-area:1/1;align-self:end;width:100%;height:1px;margin-bottom:-1px;background:linear-gradient(90deg,transparent,rgba(27,42,75,.22) 18%,rgba(27,42,75,.22) 82%,transparent)}
 .motion{grid-area:1/1;align-self:start;justify-self:start;z-index:2;font:inherit;font-size:12px;font-weight:700;line-height:1;padding:7px 12px;border-radius:999px;background:var(--navy);color:#fff;border:1px solid var(--orange);box-shadow:var(--sh);cursor:pointer}
 .motion[hidden]{display:none}
+/* شريط أداة معاينة Netlify لا يظهر في الموقع الحي، ويُخفى هنا أيضًا */
+div[data-netlify-deploy-id]{display:none}
 .hint{display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(14.5px,4.2vw,17px);font-weight:700;line-height:1;white-space:nowrap}
 .fg{display:block;width:.85em;height:1.05em;flex:none;color:var(--orange)}
 .fg svg{display:block;width:100%;height:100%}

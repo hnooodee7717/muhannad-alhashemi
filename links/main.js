@@ -1,6 +1,5 @@
 (function(){
   'use strict';
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* أصوات من مكتبة Mixkit: 2568 Cool interface click tone و 2182 Wood hard hit */
   function sound(src){var a=new Audio(src);a.preload='auto';return a;}
@@ -79,15 +78,34 @@
     if(Math.abs(v)<2&&Math.abs(a)<40&&!drag){v=0;}
     requestAnimationFrame(step);
   }
-  function start(){if(running||reduce){return;}running=true;requestAnimationFrame(step);}
+  /* الختم يتحرك بفعل الزائر نفسه، فيعمل حتى مع تقليل الحركة في الجوال (جالكسي) */
+  function start(){if(running){return;}running=true;requestAnimationFrame(step);}
+  function deg(r){return Math.asin(Math.max(-1,Math.min(1,r)))*180/Math.PI;}
+  function angle(){return (screen.orientation&&screen.orientation.angle)||window.orientation||0;}
+  var hasOri=false;
   function onTilt(ev){
-    if(ev.gamma===null||ev.gamma===undefined){return;}
-    var o=(screen.orientation&&screen.orientation.angle)||0;
+    if(typeof ev.gamma!=='number'||typeof ev.beta!=='number'){return;}
+    hasOri=true;
+    var o=angle();
     g=o===90?ev.beta:(o===270||o===-90)?-ev.beta:ev.gamma;
     start();
   }
+  /* بديل أندرويد: حساس التسارع إذا ما وصلت زاوية الميلان */
+  function onMotion(ev){
+    if(hasOri){return;}
+    var a=ev.accelerationIncludingGravity;
+    if(!a||typeof a.x!=='number'||typeof a.y!=='number'){return;}
+    var o=angle();
+    g=o===90?deg(a.y/9.81):(o===270||o===-90)?-deg(a.y/9.81):deg(-a.x/9.81);
+    start();
+  }
+  function listen(){
+    window.addEventListener('deviceorientation',onTilt);
+    window.addEventListener('deviceorientationabsolute',onTilt);
+    window.addEventListener('devicemotion',onMotion);
+  }
   var needsAsk=window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function';
-  if(needsAsk&&!reduce){
+  if(needsAsk){
     btn.hidden=false;
     btn.addEventListener('click',function(){
       DeviceOrientationEvent.requestPermission().then(function(s){
@@ -95,12 +113,14 @@
         btn.hidden=true;
       }).catch(function(){btn.hidden=true;});
     });
-  }else if(window.DeviceOrientationEvent){
-    window.addEventListener('deviceorientation',onTilt);
+  }else{
+    listen();
+    document.addEventListener('pointerdown',listen,{once:true});
   }
   /* بدون حساس (الكمبيوتر): الختم ساكن، ويندفع بالسحب */
+  roll.addEventListener('dragstart',function(ev){ev.preventDefault();});
   roll.addEventListener('pointerdown',function(ev){
-    if(reduce){return;}
+    ev.preventDefault();
     drag={x0:ev.clientX,x:x,t:performance.now(),px:ev.clientX};
     roll.setPointerCapture(ev.pointerId);start();
   });
