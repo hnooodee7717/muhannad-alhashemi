@@ -1,0 +1,23 @@
+/* Hashemi brand tokens. First stylesheet of any site or app. Values only; layout lives in the project. */
+:root{
+  --cream:#FBF3E6;
+  --orange:#E8741F;
+  --navy:#1B2A4B;
+  --clip-red:#B42F27;               /* clips only: title and X marks */
+  --font:'Noto Naskh Arabic',serif;
+  --font-en:'Roboto',sans-serif;    /* weight 700: English names and numbers */
+  --cell:8px;                       /* weighing grid unit: every margin, gap and size is a multiple */
+  --frame:1px solid var(--orange);  /* every frame inside the page */
+  --frame-outer:3px solid var(--orange);
+  --shadow:5px 6px 12px rgba(0,0,0,.32);
+  --shadow-sm:3px 4px 7px rgba(0,0,0,.3);
+  --lift:translateY(-3px);
+}
+html{direction:rtl}
+body{background:var(--cream);color:var(--navy);font-family:var(--font)}
+.en{font-family:var(--font-en);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:calc(var(--cell)*6);padding-inline:calc(var(--cell)*2);
+  background:var(--navy);color:#fff;border:var(--frame);border-radius:calc(var(--cell)*1.5);box-shadow:var(--shadow-sm);
+  font:700 16px var(--font);cursor:pointer;transition:transform .25s ease}
+.btn:hover,.btn:active{transform:var(--lift)}
+.btn[hidden]{display:none}

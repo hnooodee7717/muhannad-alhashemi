@@ -1,0 +1,18 @@
+/* HQ app. Values from tokens.css (Hashemi brand); every size is a multiple of --cell. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;font-size:16px;line-height:1.7;
+  background:radial-gradient(120% 70% at 100% 0,rgba(232,116,31,.14),transparent 60%),radial-gradient(90% 60% at 0 100%,rgba(232,116,31,.10),transparent 60%),var(--cream);
+  padding:max(calc(var(--cell)*3),env(safe-area-inset-top)) max(calc(var(--cell)*3),env(safe-area-inset-right)) max(calc(var(--cell)*3),env(safe-area-inset-bottom)) max(calc(var(--cell)*3),env(safe-area-inset-left))}
+.wrap{display:grid;justify-items:center;gap:calc(var(--cell)*3);width:min(100%,calc(var(--cell)*50));text-align:center}
+.logo{display:block;width:calc(var(--cell)*25);height:auto;filter:drop-shadow(5px 6px 12px rgba(0,0,0,.32))}
+h1{margin:0;font:700 28px/1.4 var(--font);color:var(--navy)}
+.btn{width:100%;min-height:calc(var(--cell)*7);font-size:18px;text-decoration:none;touch-action:manipulation}
+.btn:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.hint{margin:0;font-size:15px;color:var(--navy)}
+.hint[hidden]{display:none}
+.toast{position:fixed;inset-inline:calc(var(--cell)*2);bottom:calc(var(--cell)*2 + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:calc(var(--cell)*2);
+  padding:calc(var(--cell)*2);background:#fff;color:var(--navy);border:var(--frame);border-radius:calc(var(--cell)*2);box-shadow:var(--shadow)}
+.toast[hidden]{display:none}
+.toast .btn{width:auto}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
