@@ -50,8 +50,8 @@
   var stage=document.querySelector('.stage');
   if(!stage){return;}
   var roll=stage.querySelector('.roll'),badge=stage.querySelector('.badge'),cast=stage.querySelector('.cast'),btn=stage.querySelector('.motion');
-  var x=0,v=0,ang=0,g=0,gs=0,last=0,running=false,drag=null;
-  var FRICTION=1.6,REST=0.55,ACC=1400,MIN_HIT=60;
+  var x=0,v=0,ang=0,g=0,gs=0,last=0,running=false,drag=null,intro=0;
+  var FRICTION=1.6,REST=0.55,ACC=1400,MIN_HIT=60,INTRO_K=7;
   function limits(){var w=stage.clientWidth,b=roll.offsetWidth;return Math.max(0,(w-b)/2);}
   function render(){
     roll.style.transform='translateX('+x.toFixed(2)+'px)';
@@ -64,6 +64,7 @@
     gs+= (g-gs)*0.15;
     var a=0;
     if(!drag){a=Math.max(-1,Math.min(1,gs/45))*ACC;}
+    if(intro&&!drag){if(t>intro){intro=0;}else{a-=INTRO_K*x;}}
     v+=a*dt;
     v-=v*FRICTION*dt;
     var r=roll.offsetWidth/2,max=limits(),nx=x+v*dt;
@@ -120,7 +121,7 @@
   /* بدون حساس (الكمبيوتر): الختم ساكن، ويندفع بالسحب */
   roll.addEventListener('dragstart',function(ev){ev.preventDefault();});
   roll.addEventListener('pointerdown',function(ev){
-    ev.preventDefault();
+    ev.preventDefault();intro=0;
     drag={x0:ev.clientX,x:x,t:performance.now(),px:ev.clientX};
     roll.setPointerCapture(ev.pointerId);start();
   });
@@ -135,4 +136,13 @@
   roll.addEventListener('pointerup',endDrag);
   roll.addEventListener('pointercancel',endDrag);
   render();
+  /* أول ما تفتح الصفحة: الختم يندفع لليمين، يضرب الإطار بصوت الضربة، يرتد ويستقر (مرة وحدة) */
+  function launch(){
+    if(drag||Math.abs(v)>5){return;}
+    v=300+limits()*8;
+    intro=performance.now()+3500;
+    start();
+  }
+  function later(){setTimeout(launch,500);}
+  if(document.readyState==='complete'){later();}else{window.addEventListener('load',later,{once:true});}
 })();
