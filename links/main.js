@@ -58,10 +58,9 @@
     badge.style.transform='rotate('+ang.toFixed(2)+'rad)';
     cast.style.transform='translateX('+(x+4).toFixed(2)+'px)';
   }
-  function step(t){
-    if(!last){last=t;}
-    var dt=Math.min(0.033,(t-last)/1000);last=t;
-    gs+= (g-gs)*0.15;
+  /* خطوة فيزياء ثابتة 1/60 ثانية: الحركة بنفس السرعة على أي جوال حتى لو كان بطيئًا */
+  function tick(dt){
+    gs+= (g-gs)*Math.min(1,0.15*dt*60);
     var a=0;
     if(!drag){a=Math.max(-1,Math.min(1,gs/45))*ACC;}
     if(intro>0&&!drag){intro-=dt;a-=INTRO_K*x;}
@@ -75,8 +74,14 @@
       if(speed>MIN_HIT){play(hitPool[hitIx],Math.min(1,speed/900));hitIx=(hitIx+1)%hitPool.length;}
     }
     if(!drag){ang+=(nx-x)/r;x=nx;}
+    if(intro>0&&!drag&&Math.abs(v)<2&&Math.abs(x)<0.5){x=0;v=0;intro=0;}
+    if(intro<=0&&Math.abs(v)<2&&Math.abs(a)<40&&!drag){v=0;}
+  }
+  function step(t){
+    if(!last){last=t;}
+    var left=Math.min(0.25,(t-last)/1000);last=t;
+    while(left>0){var dt=Math.min(1/60,left);tick(dt);left-=dt;}
     render();
-    if(Math.abs(v)<2&&Math.abs(a)<40&&!drag){v=0;}
     requestAnimationFrame(step);
   }
   /* الختم يتحرك بفعل الزائر نفسه، فيعمل حتى مع تقليل الحركة في الجوال (جالكسي) */
@@ -140,7 +145,7 @@
   function launch(){
     if(drag||Math.abs(v)>5){return;}
     v=300+limits()*8;
-    intro=3.5;
+    intro=8;
     start();
   }
   function later(){setTimeout(launch,500);}
