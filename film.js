@@ -3,7 +3,7 @@
 import {WebGLRenderer, Scene, PerspectiveCamera, InstancedMesh, ExtrudeGeometry, ShapeGeometry, Shape,
   MeshStandardMaterial, MeshBasicMaterial, HemisphereLight, DirectionalLight, PointLight, Object3D} from './vendor/three.min.js';
 
-const NAVY = 0x1B2A4B, ORANGE = 0xE8741F, CREAM = 0xFBF3E6, CELL = 8, FOV = 20;
+const NAVY = 0x1B2A4B, ORANGE = 0xE8741F, CREAM = 0xFBF3E6, CELL = 8, WIDE = 26, FLAT = 7;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = t => 1 - Math.pow(1 - t, 3);
 const smooth = t => t * t * (3 - 2 * t);
@@ -17,7 +17,7 @@ export function film(band) {
   const gl = new WebGLRenderer({canvas, alpha: true, antialias: true, powerPreference: 'low-power'});
   band.prepend(canvas);
 
-  const scene = new Scene(), camera = new PerspectiveCamera(FOV, 1, 10, 9000), dummy = new Object3D();
+  const scene = new Scene(), camera = new PerspectiveCamera(WIDE, 1, 10, 9000), dummy = new Object3D();
   scene.add(new HemisphereLight(0xffffff, 0xffffff, 2.6));
   const sun = new DirectionalLight(0xffffff, 1.4);
   sun.position.set(-.5, .8, 1);
@@ -42,8 +42,6 @@ export function film(band) {
     gl.setPixelRatio(Math.min(2, devicePixelRatio));
     gl.setSize(W, H, false);
     camera.aspect = W / H;
-    camera.position.z = H / 2 / Math.tan(FOV / 2 * Math.PI / 180);
-    camera.updateProjectionMatrix();
 
     if (body) { scene.remove(body, play); body.geometry.dispose(); play.geometry.dispose(); body.dispose(); play.dispose(); }
     body = new InstancedMesh(frame(w, h), [face, edge], n * 2);
@@ -56,9 +54,7 @@ export function film(band) {
       const k = i - (n - 1) / 2, far = Math.abs(k) / ((n - 1) / 2), dir = Math.sign(k) || side;
       const r = seed(Math.abs(k) * 2 + 1);                       /* نفس البعثرة يمين ويسار عشان الوزن */
       cards.push({
-        x: k * step, y: side * row,
-        yaw: Math.atan2(-k * step, camera.position.z), pitch: Math.atan2(side * row, camera.position.z),   /* كل لقطة تواجه العين فيطلع حدها متساوي */
-        side, dir,
+        x: k * step, y: side * row, side, dir,
         fromX: dir * (20 + r(1) * W * .22), fromY: side * (H * .12 + 40 + r(2) * 90), fromZ: (r(3) - .35) * H * 1.6,
         rx: side * (1.5 + r(4) * 3), ry: dir * (2 + r(5) * 3), rz: dir * (r(6) * 1.6),
         begin: .06 + far * .3 + r(7) * .14, tilt: 0, lean: 0
@@ -104,6 +100,11 @@ export function film(band) {
     }
     if (wave && now - wave.t > 4200) wave = null;
 
+    /* العدسة واسعة والعمق واضح وقت البعثرة، وتتسطح لما الشريط يكتمل، فتصير كل لقطة على خطها وحدها متساوي */
+    camera.fov = WIDE + (FLAT - WIDE) * smooth(p);
+    camera.position.z = H / 2 / Math.tan(camera.fov / 2 * Math.PI / 180);
+    camera.updateProjectionMatrix();
+
     let moving = !settled || !!wave || !!finger;
     const half = play.count / 2, lift = body.geometry.boundingBox.max.z;
     cards.forEach((c, i) => {
@@ -121,7 +122,7 @@ export function film(band) {
         spin = smooth(clamp((now - wave.t - Math.abs(off) / W * 3200) / 1700)) * Math.PI * 2 * (off < 0 ? -1 : 1) * t;
       }
       dummy.position.set(c.x + c.fromX * away, c.y + c.fromY * away, c.fromZ * away);
-      dummy.rotation.set(c.rx * away + c.lean + c.pitch, c.ry * away + c.tilt + c.yaw + spin, c.rz * away);
+      dummy.rotation.set(c.rx * away + c.lean, c.ry * away + c.tilt + spin, c.rz * away);
       dummy.updateMatrix();
       body.setMatrixAt(i, dummy.matrix);
       dummy.translateZ(lift + .3); dummy.updateMatrix(); play.setMatrixAt(i, dummy.matrix);
