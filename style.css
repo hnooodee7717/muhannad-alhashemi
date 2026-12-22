@@ -13,6 +13,8 @@ a{color:inherit;text-decoration:none}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
 .en{font-family:'Roboto',sans-serif;font-weight:700}
 section{position:relative}
+/* شريط أداة معاينة Netlify لا يظهر في الموقع الحي، ويُخفى في المعاينة أيضًا */
+div[data-netlify-deploy-id]{display:none}
 
 /* الشريط العلوي: كحلي زجاجي */
 .nav{position:fixed;inset:0 0 auto;z-index:60;background:rgba(27,42,75,.88);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(232,116,31,.6)}
