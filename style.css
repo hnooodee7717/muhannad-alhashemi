@@ -148,7 +148,7 @@ div[data-netlify-deploy-id]{display:none}
 /* باقي المنصات: نفس مربعات صفحة الحسابات المعتمدة */
 .follow{margin:28px 0 14px;font-size:20px;line-height:1.4}
 .plats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:960px;margin:0 auto}
-.plat{display:grid;justify-items:center;align-content:center;row-gap:8px;min-height:84px;padding:12px 4px;border-radius:16px;background:#fff;border:1px solid var(--orange);box-shadow:5px 6px 12px rgba(0,0,0,.32);font-size:13px;line-height:1.2;direction:ltr}
+.plat{display:grid;justify-items:center;align-content:center;row-gap:8px;min-height:84px;padding:12px 4px;border-radius:16px;background:#fff;border:1px solid var(--orange);box-shadow:5px 6px 12px rgba(0,0,0,.32);font-size:clamp(11.5px,3.3vw,13px);line-height:1.2;direction:ltr}
 .plat__ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;box-shadow:3px 4px 7px rgba(0,0,0,.3)}
 .plat__ic svg{width:21px;height:21px}
 .b-dark{background:#000}
