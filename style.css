@@ -13,6 +13,8 @@ a{color:inherit;text-decoration:none}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
 .en{font-family:'Roboto',sans-serif;font-weight:700}
 section{position:relative}
+/* شريط أداة معاينة Netlify لا يظهر في الموقع الحي، ويُخفى في المعاينة أيضًا */
+div[data-netlify-deploy-id]{display:none}
 
 /* الشريط العلوي: كحلي زجاجي */
 .nav{position:fixed;inset:0 0 auto;z-index:60;background:rgba(27,42,75,.88);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid rgba(232,116,31,.6)}
@@ -26,8 +28,7 @@ section{position:relative}
 .menu-btn svg{width:22px;height:22px}
 
 /* زر موحد */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 28px;border-radius:999px;border:1px solid var(--orange);background:var(--navy);color:#fff;font:700 17px/1 var(--font);cursor:pointer;box-shadow:5px 6px 12px rgba(0,0,0,.32);transition:transform .4s var(--ease)}
-.btn:hover{transform:translateY(-2px)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 28px;border-radius:999px;border:1px solid var(--orange);background:var(--navy);color:#fff;font:700 17px/1 var(--font);cursor:pointer;box-shadow:5px 6px 12px rgba(0,0,0,.32)}
 .btn svg{width:18px;height:18px}
 
 /* الرئيسية */
@@ -62,10 +63,14 @@ section{position:relative}
 
 /* شريط الجملة الكبيرة (كحلي) */
 .statement{background:radial-gradient(60% 80% at 85% 0%,rgba(232,116,31,.28),transparent 70%),radial-gradient(50% 70% at 0% 100%,rgba(232,116,31,.16),transparent 70%),var(--navy);color:rgba(251,243,230,.22);padding:clamp(48px,8vw,90px) 0;text-align:center}
+.statement .wrap{position:relative}
 .statement p{margin:0 auto;max-width:900px;font-weight:700;font-size:clamp(30px,5.4vw,60px);line-height:1.5}
 .statement .w{transition:color .4s ease}
 .statement .w.lit{color:var(--cream)}
 .statement .w.hot{color:var(--orange)}
+
+.film{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .8s var(--ease)}
+.film.on{opacity:1}
 
 /* عناوين الأقسام */
 .head{text-align:center;margin-bottom:26px}
@@ -76,8 +81,7 @@ section{position:relative}
 /* الخدمات */
 .services{padding:clamp(32px,6vw,80px) 0;background:radial-gradient(50% 40% at 100% 0%,rgba(232,116,31,.20),transparent 70%),radial-gradient(45% 35% at 0% 60%,rgba(232,116,31,.14),transparent 70%),var(--cream)}
 .svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
-.svc{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:8px;justify-items:center;align-items:start;text-align:center;padding:18px 10px 16px;border-radius:20px;border:1px solid var(--orange);background:var(--cream);box-shadow:5px 6px 12px rgba(0,0,0,.32);transition:transform .5s var(--ease)}
-.svc:hover{transform:translateY(-4px)}
+.svc{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:8px;justify-items:center;align-items:start;text-align:center;padding:18px 10px 16px;border-radius:20px;border:1px solid var(--orange);background:var(--cream);box-shadow:5px 6px 12px rgba(0,0,0,.32)}
 .svc__ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--navy);border:1px solid var(--orange);color:#fff}
 .svc__ic svg{width:22px;height:22px}
 .svc b{font-size:17px;line-height:1.4}
@@ -95,8 +99,7 @@ section{position:relative}
 .store{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:14px;background:var(--navy);border:1px solid var(--orange);color:#fff;font-size:14px;direction:ltr;white-space:nowrap;box-shadow:5px 6px 12px rgba(0,0,0,.32)}
 .store svg{width:18px;height:18px}
 .app-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
-.app{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:12px;justify-items:center;align-items:start;text-align:center;padding:22px 18px;border-radius:28px;border:1px solid var(--orange);background:var(--cream);box-shadow:5px 6px 12px rgba(0,0,0,.32);transition:transform .5s var(--ease)}
-.app:hover{transform:translateY(-4px)}
+.app{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:12px;justify-items:center;align-items:start;text-align:center;padding:22px 18px;border-radius:28px;border:1px solid var(--orange);background:var(--cream);box-shadow:5px 6px 12px rgba(0,0,0,.32)}
 .app__top{grid-row:2;display:flex;flex-direction:column;align-items:center;gap:10px}
 .app__icon{width:64px;height:64px;flex:none;border-radius:20px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--orange);box-shadow:5px 6px 12px rgba(0,0,0,.32)}
 .app__icon svg{width:100%;height:100%;display:block}
@@ -136,12 +139,21 @@ section{position:relative}
 .contact h2{margin:0;font-size:clamp(36px,5vw,54px);line-height:1.3;color:var(--orange)}
 .contact>.wrap>p{margin:6px 0 28px;color:var(--muted);font-size:18px}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;max-width:960px;margin:0 auto}
-.link{display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 22px;border-radius:999px;background:var(--navy);border:1px solid var(--orange);color:#fff;text-align:right;box-shadow:5px 6px 12px rgba(0,0,0,.32);transition:transform .4s var(--ease)}
-.link:hover{transform:translateY(-3px)}
-.link__ic{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(232,116,31,.2);color:var(--orange)}
+.link{position:relative;display:flex;align-items:center;justify-content:center;min-height:76px;padding:12px 16px;border-radius:999px;background:var(--navy);border:1px solid var(--orange);color:#fff;text-align:center;box-shadow:5px 6px 12px rgba(0,0,0,.32)}
+.link__ic{position:absolute;inset-inline-start:14px;top:50%;margin-top:-22px;width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(232,116,31,.2);color:var(--orange)}
 .link__ic svg{width:24px;height:24px}
 .link b{display:block;font-size:18px;line-height:1.3}
-.link small{display:block;direction:ltr;text-align:right;color:rgba(251,243,230,.78);font-size:14px}
+.link small{display:block;direction:ltr;color:rgba(251,243,230,.78);font-size:14px;line-height:1.5}
+
+/* باقي المنصات: نفس مربعات صفحة الحسابات المعتمدة */
+.follow{margin:28px 0 14px;font-size:20px;line-height:1.4}
+.plats{display:grid;grid-template-columns:repeat(4,66px);justify-content:center;gap:8px}
+.plat{display:grid;justify-items:center;align-content:center;row-gap:5px;height:66px;padding-top:2px;border-radius:16px;background:#fff;border:1px solid var(--orange);box-shadow:5px 6px 12px rgba(0,0,0,.32);font-size:11.5px;line-height:14px;direction:ltr}
+.plat__ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;box-shadow:3px 4px 7px rgba(0,0,0,.3)}
+.plat__ic svg{width:20px;height:20px}
+.b-dark{background:#000}
+.b-yt{background:#FF0000}
+.b-ig{background:radial-gradient(circle at 30% 107%,#FDF497 0%,#FDF497 5%,#FD5949 45%,#D6249F 60%,#285AEB 90%)}
 
 /* التذييل */
 .foot{background:var(--navy);border-top:1px solid var(--orange);color:rgba(251,243,230,.78);font-size:14px;padding:26px 0 90px}
@@ -154,15 +166,8 @@ section{position:relative}
 .dock small{display:block;font-size:13px;color:rgba(251,243,230,.7)}
 .dock .btn{min-height:42px;padding:0 22px;font-size:15px}
 
-/* الحركة */
-.js .rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.js .rv.in{opacity:1;transform:none}
-.js .rv.in.svc:hover,.js .rv.in.app:hover{transform:translateY(-4px)}
-.js .hero__txt>*{opacity:0;transform:translateY(30px);animation:rise 1s var(--ease) forwards}
-.js .hero__txt>*:nth-child(2){animation-delay:.12s}.js .hero__txt>*:nth-child(3){animation-delay:.24s}.js .hero__txt>*:nth-child(4){animation-delay:.36s}.js .hero__txt>*:nth-child(5){animation-delay:.48s}.js .hero__txt>*:nth-child(6){animation-delay:.6s}
-.js .hero__stage{animation:pop 1.3s var(--ease) both}
-@keyframes rise{to{opacity:1;transform:none}}
-@keyframes pop{from{opacity:0}}
+/* الحركة: الإخفاء قبل الظهور هنا، والحركة نفسها في motion.js */
+.js .rv,.js .hero__stage,.js .hero__txt>*{opacity:0}
 
 /* المقاسات */
 @media (max-width:640px){
@@ -178,5 +183,5 @@ section{position:relative}
   .menu-btn{display:inline-flex}
   .first{flex-direction:column;gap:28px}
 }
-@media (min-width:641px){.app-list{gap:16px}.app{padding:22px 14px}.store{padding:0 10px;gap:6px;font-size:13px}.links{grid-template-columns:repeat(3,1fr)}.link{padding:12px 14px}.svc-grid{grid-template-columns:repeat(3,1fr);gap:22px}.svc{padding:26px 18px 22px}.svc b{font-size:20px}.svc small{font-size:15px}.price{font-size:14px}}
+@media (min-width:641px){.app-list{gap:16px}.app{padding:22px 14px}.store{padding:0 10px;gap:6px;font-size:13px}.links{grid-template-columns:repeat(3,minmax(0,1fr))}.link{flex-direction:column;gap:8px;padding:18px 10px;border-radius:28px}.link__ic{position:static;margin:0}.link small{font-size:clamp(12.5px,1.7vw,14px)}.svc-grid{grid-template-columns:repeat(3,1fr);gap:22px}.svc{padding:26px 18px 22px}.svc b{font-size:20px}.svc small{font-size:15px}.price{font-size:14px}}
 @media (min-width:761px){.dock{display:none}.foot{padding-bottom:26px}}

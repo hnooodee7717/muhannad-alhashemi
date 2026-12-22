@@ -1,14 +1,12 @@
 (function(){
-  var d=document,w=window;d.documentElement.classList.add('js');
+  var d=document,w=window,root=d.documentElement;root.classList.add('js');
+  /* لو ما تحمّل motion.js لأي سبب، المحتوى يظهر كامل بدون حركة */
+  setTimeout(function(){if(!root.classList.contains('moving'))root.classList.remove('js')},3000);
   try{d.getElementById('yr').textContent=new Date().getFullYear()}catch(e){}
   var btn=d.getElementById('menuBtn'),menu=d.getElementById('menu');
   btn.addEventListener('click',function(){var o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
   [].forEach.call(menu.querySelectorAll('a'),function(a){a.addEventListener('click',function(){menu.classList.remove('open')})});
-  var rv=[].slice.call(d.querySelectorAll('.rv'));
-  rv.forEach(function(el){var p=el.parentElement,sib=[].filter.call(p.children,function(c){return c.classList.contains('rv')});el.style.transitionDelay=(Math.max(0,sib.indexOf(el))%3)*0.12+'s'});
-  if('IntersectionObserver' in w){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px',threshold:.08});rv.forEach(function(el){io.observe(el)})}else rv.forEach(function(el){el.classList.add('in')});
-  [].forEach.call(d.querySelectorAll('.count'),function(el){var to=+el.dataset.to,t0=null;el.textContent='0';function s(ts){if(!t0)t0=ts;var p=Math.min(1,Math.max(0,(ts-t0-700)/1500));el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(s)}requestAnimationFrame(s)});
-  var stage=d.getElementById('stage'),words=[].slice.call(d.querySelectorAll('#statement .w')),stm=d.getElementById('statement'),dock=d.getElementById('dock'),hero=d.getElementById('home');
+  var words=[].slice.call(d.querySelectorAll('#statement .w')),stm=d.getElementById('statement'),dock=d.getElementById('dock'),hero=d.getElementById('home');
   var links=[].slice.call(menu.querySelectorAll('a')),secs=links.map(function(a){return d.querySelector(a.getAttribute('href'))});
   var ticking=false;
   function frame(){
