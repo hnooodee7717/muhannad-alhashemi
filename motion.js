@@ -57,7 +57,7 @@ function buttons() {
   const squash = (el, s) => animate(el, {scale: s[0], duration: 130, ease: 'out(2)'});
   const bounce = (el, s) => animate(el, {scale: s.slice(1).map(to => ({to, duration: 160, ease: 'inOut(2)'}))});
 
-  for (const el of all('.btn,.svc,.link,.snap,.discover,.menu-btn')) {
+  for (const el of all('.btn,.svc,.link,.plat,.snap,.discover,.menu-btn')) {
     const s = el.matches('.svc') ? soft : full;
     let down = false;
     const release = () => { if (down) { down = false; bounce(el, s); } };
@@ -65,8 +65,8 @@ function buttons() {
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => el.addEventListener(t, release));
   }
 
-  /* الروابط الخارجية تفتح بعد الارتداد مثل صفحة الحسابات، ولوحة المفاتيح تفتح فوراً */
-  for (const a of all('.link,.snap')) {
+  /* الروابط الخارجية وصفحة الحسابات تفتح بعد الارتداد مثل صفحة الحسابات، ولوحة المفاتيح تفتح فوراً */
+  for (const a of all('.link,.plat,.snap,.btn[href^="/"]')) {
     let going = false;
     a.addEventListener('click', e => {
       if (!e.detail || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -81,7 +81,7 @@ function buttons() {
 /* 4. الماوس: رفعة خفيفة للكمبيوتر بس */
 function hoverLift() {
   if (!matchMedia('(hover:hover)').matches) return;
-  for (const [sel, y] of [['.btn', -2], ['.link', -3], ['.svc,.app', -4]]) {
+  for (const [sel, y] of [['.btn', -2], ['.link,.plat', -3], ['.svc,.app', -4]]) {
     for (const el of all(sel)) {
       const go = to => animate(el, {y: to, duration: 450, ease: 'out(4)'});
       el.addEventListener('pointerenter', () => go(y));
