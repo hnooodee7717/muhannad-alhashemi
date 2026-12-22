@@ -143,12 +143,12 @@ div[data-netlify-deploy-id]{display:none}
 .link__ic{position:absolute;inset-inline-start:14px;top:50%;margin-top:-22px;width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(232,116,31,.2);color:var(--orange)}
 .link__ic svg{width:24px;height:24px}
 .link b{display:block;font-size:18px;line-height:1.3}
-.link small{display:block;direction:ltr;color:rgba(251,243,230,.78);font-size:14px}
+.link small{display:block;direction:ltr;color:rgba(251,243,230,.78);font-size:14px;line-height:1.5}
 
 /* باقي المنصات: نفس مربعات صفحة الحسابات المعتمدة */
 .follow{margin:28px 0 14px;font-size:20px;line-height:1.4}
 .plats{display:grid;grid-template-columns:repeat(4,66px);justify-content:center;gap:8px}
-.plat{display:grid;justify-items:center;align-content:center;row-gap:5px;height:66px;border-radius:16px;background:#fff;border:1px solid var(--orange);box-shadow:5px 6px 12px rgba(0,0,0,.32);font-size:11.5px;line-height:14px;direction:ltr}
+.plat{display:grid;justify-items:center;align-content:center;row-gap:5px;height:66px;padding-top:2px;border-radius:16px;background:#fff;border:1px solid var(--orange);box-shadow:5px 6px 12px rgba(0,0,0,.32);font-size:11.5px;line-height:14px;direction:ltr}
 .plat__ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;box-shadow:3px 4px 7px rgba(0,0,0,.3)}
 .plat__ic svg{width:20px;height:20px}
 .b-dark{background:#000}
