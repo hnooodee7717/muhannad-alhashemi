@@ -24,8 +24,8 @@ export function film(band) {
   const glow = new PointLight(ORANGE, 0, 0, 0);
   scene.add(sun, glow);
   /* وجه اللقطة كحلي وحدها برتقالي، والمثلث كريمي */
-  const face = new MeshStandardMaterial({color: NAVY, roughness: .45, metalness: .1});
-  const edge = new MeshStandardMaterial({color: ORANGE, roughness: .4, metalness: .1});
+  const face = new MeshStandardMaterial({color: NAVY, roughness: .85, metalness: 0});
+  const edge = new MeshStandardMaterial({color: ORANGE, roughness: .7, metalness: 0});
   const mark = new MeshBasicMaterial({color: CREAM});
 
   let W = 0, H = 0, cards = [], body, play;
@@ -37,7 +37,7 @@ export function film(band) {
     const h = Math.max(3, Math.round(pad / 2 / CELL)) * CELL, w = Math.round(h * 4 / 3 / CELL) * CELL;
     const n = Math.floor((inner + CELL * 1.25) / (w + CELL * 1.25)), step = (inner - w) / (n - 1);
     /* مركز الصف في نص المسافة بين حافة الشريط وأول حبر الجملة */
-    const row = H / 2 - Math.round((pad + font * .17) / 2);
+    const row = H / 2 - Math.round((pad + font * .1) / 2);
 
     gl.setPixelRatio(Math.min(2, devicePixelRatio));
     gl.setSize(W, H, false);
@@ -56,7 +56,9 @@ export function film(band) {
       const k = i - (n - 1) / 2, far = Math.abs(k) / ((n - 1) / 2), dir = Math.sign(k) || side;
       const r = seed(Math.abs(k) * 2 + 1);                       /* نفس البعثرة يمين ويسار عشان الوزن */
       cards.push({
-        x: k * step, y: side * row, side, dir, far,
+        x: k * step, y: side * row,
+        yaw: Math.atan2(-k * step, camera.position.z), pitch: Math.atan2(side * row, camera.position.z),   /* كل لقطة تواجه العين فيطلع حدها متساوي */
+        side, dir,
         fromX: dir * (20 + r(1) * W * .22), fromY: side * (H * .12 + 40 + r(2) * 90), fromZ: (r(3) - .35) * H * 1.6,
         rx: side * (1.5 + r(4) * 3), ry: dir * (2 + r(5) * 3), rz: dir * (r(6) * 1.6),
         begin: .06 + far * .3 + r(7) * .14, tilt: 0, lean: 0
@@ -119,7 +121,7 @@ export function film(band) {
         spin = smooth(clamp((now - wave.t - Math.abs(off) / W * 3200) / 1700)) * Math.PI * 2 * (off < 0 ? -1 : 1) * t;
       }
       dummy.position.set(c.x + c.fromX * away, c.y + c.fromY * away, c.fromZ * away);
-      dummy.rotation.set(c.rx * away + c.lean, c.ry * away + c.tilt + spin, c.rz * away);
+      dummy.rotation.set(c.rx * away + c.lean + c.pitch, c.ry * away + c.tilt + c.yaw + spin, c.rz * away);
       dummy.updateMatrix();
       body.setMatrixAt(i, dummy.matrix);
       dummy.translateZ(lift + .3); dummy.updateMatrix(); play.setMatrixAt(i, dummy.matrix);
